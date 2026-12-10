@@ -1,0 +1,1 @@
+"""Public website content application."""

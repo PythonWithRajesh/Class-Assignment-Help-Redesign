@@ -1,0 +1,56 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand footer-brand-link" href="#home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="8" fill="#163357"/>
+            <path d="M18 8L28 13L18 18L8 13L18 8Z" stroke="#D4A143" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M11.5 16V22.5C11.5 24.4 14.4 26 18 26C21.6 26 24.5 24.4 24.5 22.5V16" stroke="#FAF8F4" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Class Assignment Help</span>
+          <span class="brand-tag">Academic Guidance &amp; Review</span>
+        </span>
+      </a>
+      <p class="footer-note">
+        Structured, rubric-aligned study guidance, technical problem-set walkthroughs,
+        and scholarly editing built for university and graduate coursework.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Navigation</h2>
+      <ul class="footer-links">
+        {% for link in nav_links %}
+          <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Academic Focus</h2>
+      <ul class="footer-links">
+        <li><a href="#services">Essays &amp; Research Papers</a></li>
+        <li><a href="#services">STEM &amp; Coding Solutions</a></li>
+        <li><a href="#services">Dissertation &amp; Thesis Support</a></li>
+        <li><a href="#services">Editing &amp; Citation Audit</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Support Desk</h2>
+      <ul class="footer-links">
+        <li><a href="mailto:support@classassignmenthelp.com">support@classassignmenthelp.com</a></li>
+        <li><span>24/7 Academic Brief Intake</span></li>
+        <li><a href="#contact">Request a Quote</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {% now "Y" %} Class Assignment Help. All rights reserved.</p>
+    <p class="footer-integrity">Academic integrity focused • Custom study &amp; editorial reference support.</p>
+  </div>
+</footer>

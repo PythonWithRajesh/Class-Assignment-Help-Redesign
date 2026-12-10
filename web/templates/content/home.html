@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 1. Hero Section -->
+<section class="hero-section" id="home" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ hero.eyebrow }}</p>
+      <h1 id="hero-heading" class="hero-title">{{ hero.headline }}</h1>
+      <p class="hero-subtitle">{{ hero.subheadline }}</p>
+
+      <div class="hero-cta-group">
+        <a class="btn btn-primary btn-lg" href="{{ hero.primary_cta.href }}">
+          {{ hero.primary_cta.label }}
+        </a>
+        <a class="btn btn-outline btn-lg" href="{{ hero.secondary_cta.href }}">
+          {{ hero.secondary_cta.label }}
+        </a>
+      </div>
+
+      <ul class="hero-trust-strip" aria-label="Core academic guarantees">
+        {% for item in hero.trust_strip %}
+          <li>
+            <span class="check-dot" aria-hidden="true">✓</span>
+            <span>{{ item }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <aside class="hero-brief-card" aria-label="Academic quality standard overview">
+      <div class="brief-card-header">
+        <span class="brief-badge">{{ hero.brief_card.badge }}</span>
+        <span class="brief-status">Verified Protocol</span>
+      </div>
+      <h2 class="brief-card-title">{{ hero.brief_card.title }}</h2>
+      <dl class="brief-rows">
+        {% for row in hero.brief_card.rows %}
+          <div class="brief-row">
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+      <div class="brief-card-footer">
+        <span class="brief-foot-note">Transparent quote before work starts</span>
+        <a class="brief-foot-link" href="#pricing">View Pricing &rarr;</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 2. Service Highlights -->
+<section class="section section-surface" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Academic Disciplines &amp; Services</p>
+      <h2 id="services-heading" class="section-title">Comprehensive Coursework &amp; Research Support</h2>
+      <p class="section-subtitle">
+        From structured literature reviews to reproducible STEM problem sets, every deliverable
+        follows your grading rubric and departmental citation guidelines.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      {% for service in services %}
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            {% if service.icon == "essay" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6M8 9h2"/></svg>
+            {% elif service.icon == "stem" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+            {% elif service.icon == "case" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+            {% elif service.icon == "thesis" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            {% elif service.icon == "editing" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v5.5L5.5 18a2 2 0 0 0 1.8 2.9h9.4a2 2 0 0 0 1.8-2.9L14 8.5V3"/></svg>
+            {% endif %}
+          </div>
+          <h3 class="card-title">{{ service.title }}</h3>
+          <p class="card-body">{{ service.description }}</p>
+          <div class="service-tags">
+            {% for tag in service.tags %}
+              <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <a class="card-link" href="#contact">Request Support &rarr;</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. Trust & Proof -->
+<section class="section section-navy" id="trust" aria-labelledby="trust-heading">
+  <div class="container">
+    <div class="section-header section-header-light">
+      <p class="eyebrow eyebrow-gold">Verified Quality &amp; Academic Proof</p>
+      <h2 id="trust-heading" class="section-title">Built for Rigor, Originality &amp; Strict Deadlines</h2>
+      <p class="section-subtitle">
+        Every engagement is backed by qualified subject specialists, transparent editorial QA,
+        and strict confidentiality standards.
+      </p>
+    </div>
+
+    <div class="metrics-grid">
+      {% for metric in trust_metrics %}
+        <div class="metric-card">
+          <div class="metric-value">{{ metric.value }}</div>
+          <div class="metric-label">{{ metric.label }}</div>
+          <p class="metric-detail">{{ metric.detail }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="pillars-grid">
+      {% for pillar in trust_pillars %}
+        <div class="pillar-card">
+          <h3 class="pillar-title">{{ pillar.title }}</h3>
+          <p class="pillar-body">{{ pillar.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="testimonials-grid" aria-label="Student feedback">
+      {% for review in testimonials %}
+        <blockquote class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;{{ review.quote }}&rdquo;</p>
+          <footer class="testimonial-footer">
+            <strong>{{ review.author }}</strong>
+            <span>{{ review.context }}</span>
+          </footer>
+        </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Process (How It Works) -->
+<section class="section" id="process" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">How It Works</p>
+      <h2 id="process-heading" class="section-title">Four Clear Steps from Brief to Delivery</h2>
+      <p class="section-subtitle">
+        A straightforward academic workflow designed to keep your syllabus requirements,
+        milestones, and deadlines predictable.
+      </p>
+    </div>
+
+    <ol class="process-grid">
+      {% for item in process_steps %}
+        <li class="process-card">
+          <span class="process-step-num">{{ item.step }}</span>
+          <h3 class="card-title">{{ item.title }}</h3>
+          <p class="card-body">{{ item.description }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Pricing CTA -->
+<section class="section section-surface" id="pricing" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="pricing-cta-box">
+      <div class="pricing-cta-copy">
+        <p class="eyebrow">{{ pricing.eyebrow }}</p>
+        <h2 id="pricing-heading" class="section-title">{{ pricing.headline }}</h2>
+        <p class="section-subtitle">{{ pricing.description }}</p>
+        <div class="pricing-cta-actions">
+          <a class="btn btn-primary btn-lg" href="{{ pricing.primary_cta.href }}">
+            {{ pricing.primary_cta.label }}
+          </a>
+          <a class="btn btn-outline btn-lg" href="{{ pricing.secondary_cta.href }}">
+            {{ pricing.secondary_cta.label }}
+          </a>
+        </div>
+      </div>
+
+      <div class="pricing-tiers">
+        {% for tier in pricing.highlights %}
+          <div class="pricing-tier-row">
+            <div>
+              <h3 class="tier-label">{{ tier.label }}</h3>
+              <p class="tier-note">{{ tier.note }}</p>
+            </div>
+            <div class="tier-price">{{ tier.price }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQs -->
+<section class="section" id="faqs" aria-labelledby="faqs-heading">
+  <div class="container faq-layout">
+    <div class="faq-intro">
+      <p class="eyebrow">Frequently Asked Questions</p>
+      <h2 id="faqs-heading" class="section-title">Clear Answers Before You Submit Your Brief</h2>
+      <p class="section-subtitle">
+        Have a specialized rubric, dataset, or department style guide? Reach out directly
+        and our support desk will confirm specialist availability within minutes.
+      </p>
+      <a class="btn btn-outline" href="#contact">Ask a Question</a>
+    </div>
+
+    <div class="faq-list" data-faq-accordion>
+      {% for faq in faqs %}
+        <div class="faq-item">
+          <h3 class="faq-question-heading">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="faq-panel-{{ forloop.counter }}"
+              id="faq-trigger-{{ forloop.counter }}"
+            >
+              <span>{{ faq.question }}</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div
+            class="faq-panel"
+            id="faq-panel-{{ forloop.counter }}"
+            role="region"
+            aria-labelledby="faq-trigger-{{ forloop.counter }}"
+            {% if not forloop.first %}hidden{% endif %}
+          >
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Contact CTA -->
+<section class="section section-contact" id="contact" aria-labelledby="contact-heading">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow eyebrow-gold">{{ contact.eyebrow }}</p>
+      <h2 id="contact-heading" class="section-title">{{ contact.headline }}</h2>
+      <p class="section-subtitle">{{ contact.description }}</p>
+
+      <dl class="contact-channels">
+        {% for channel in contact.channels %}
+          <div class="contact-channel">
+            <dt>{{ channel.label }}</dt>
+            <dd>{{ channel.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </div>
+
+    <div class="contact-card">
+      <h3 class="contact-card-title">Quick Academic Brief Request</h3>
+      <p class="contact-card-note">
+        Provide your topic and deadline below for an instant brief summary or email us directly.
+      </p>
+      <form class="brief-form" id="quick-brief-form" novalidate>
+        <div class="form-row">
+          <label for="brief-email">Student Email</label>
+          <input id="brief-email" name="email" type="email" placeholder="you@university.edu" required>
+        </div>
+        <div class="form-row form-row-split">
+          <div>
+            <label for="brief-subject">Subject Area</label>
+            <input id="brief-subject" name="subject" type="text" placeholder="e.g., Economics, Python, Nursing" required>
+          </div>
+          <div>
+            <label for="brief-deadline">Target Deadline</label>
+            <input id="brief-deadline" name="deadline" type="text" placeholder="e.g., 3 days / Dec 18" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="brief-notes">Assignment Scope</label>
+          <textarea id="brief-notes" name="notes" rows="3" placeholder="Word count, citation format (APA/MLA/IEEE), or rubric details..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" type="submit">Request Custom Quote</button>
+        <p class="form-feedback" id="brief-form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
