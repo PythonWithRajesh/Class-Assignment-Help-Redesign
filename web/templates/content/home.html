@@ -44,7 +44,7 @@
       </dl>
       <div class="brief-card-footer">
         <span class="brief-foot-note">Transparent quote before work starts</span>
-        <a class="brief-foot-link" href="#pricing">View Pricing &rarr;</a>
+        <a class="brief-foot-link" href="#pricing">Estimate Quote &rarr;</a>
       </div>
     </aside>
   </div>
@@ -53,32 +53,50 @@
 <!-- 2. Service Highlights -->
 <section class="section section-surface" id="services" aria-labelledby="services-heading">
   <div class="container">
-    <div class="section-header">
-      <p class="eyebrow">Academic Disciplines &amp; Services</p>
-      <h2 id="services-heading" class="section-title">Comprehensive Coursework &amp; Research Support</h2>
-      <p class="section-subtitle">
-        From structured literature reviews to reproducible STEM problem sets, every deliverable
-        follows your grading rubric and departmental citation guidelines.
-      </p>
+    <div class="section-header-row">
+      <div class="section-header">
+        <p class="eyebrow">Academic Disciplines &amp; Services</p>
+        <h2 id="services-heading" class="section-title">Comprehensive Coursework &amp; Research Support</h2>
+        <p class="section-subtitle">
+          From structured literature reviews to reproducible STEM problem sets, every deliverable
+          follows your grading rubric and departmental citation guidelines.
+        </p>
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter services by discipline" data-service-filter>
+        {% for category in service_categories %}
+          <button
+            type="button"
+            class="filter-pill{% if forloop.first %} is-active{% endif %}"
+            data-filter-value="{{ category.key }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            {{ category.label }}
+          </button>
+        {% endfor %}
+      </div>
     </div>
 
-    <div class="services-grid">
+    <div class="services-grid" data-service-grid>
       {% for service in services %}
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">
-            {% if service.icon == "essay" %}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6M8 9h2"/></svg>
-            {% elif service.icon == "stem" %}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
-            {% elif service.icon == "case" %}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
-            {% elif service.icon == "thesis" %}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            {% elif service.icon == "editing" %}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            {% else %}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v5.5L5.5 18a2 2 0 0 0 1.8 2.9h9.4a2 2 0 0 0 1.8-2.9L14 8.5V3"/></svg>
-            {% endif %}
+        <article class="service-card" data-service-category="{{ service.category }}">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">
+              {% if service.icon == "essay" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6M8 9h2"/></svg>
+              {% elif service.icon == "stem" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+              {% elif service.icon == "case" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+              {% elif service.icon == "thesis" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              {% elif service.icon == "editing" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              {% else %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v5.5L5.5 18a2 2 0 0 0 1.8 2.9h9.4a2 2 0 0 0 1.8-2.9L14 8.5V3"/></svg>
+              {% endif %}
+            </div>
+            <span class="service-turnaround">{{ service.turnaround }}</span>
           </div>
           <h3 class="card-title">{{ service.title }}</h3>
           <p class="card-body">{{ service.description }}</p>
@@ -87,7 +105,14 @@
               <span class="tag">{{ tag }}</span>
             {% endfor %}
           </div>
-          <a class="card-link" href="#contact">Request Support &rarr;</a>
+          <a
+            class="card-link"
+            href="#contact"
+            data-prefill-service="{{ service.service_code }}"
+            data-prefill-title="{{ service.title }}"
+          >
+            Request Support &rarr;
+          </a>
         </article>
       {% endfor %}
     </div>
@@ -125,6 +150,15 @@
       {% endfor %}
     </div>
 
+    <div class="standards-strip" aria-label="Supported academic citation and technical standards">
+      <span class="standards-label">Supported Styles &amp; Tooling:</span>
+      <div class="standards-list">
+        {% for std in trust_standards %}
+          <span class="standard-chip">{{ std }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
     <div class="testimonials-grid" aria-label="Student feedback">
       {% for review in testimonials %}
         <blockquote class="testimonial-card">
@@ -154,7 +188,10 @@
     <ol class="process-grid">
       {% for item in process_steps %}
         <li class="process-card">
-          <span class="process-step-num">{{ item.step }}</span>
+          <div class="process-card-top">
+            <span class="process-step-num">{{ item.step }}</span>
+            <span class="process-sla">{{ item.sla }}</span>
+          </div>
           <h3 class="card-title">{{ item.title }}</h3>
           <p class="card-body">{{ item.description }}</p>
         </li>
@@ -171,26 +208,79 @@
         <p class="eyebrow">{{ pricing.eyebrow }}</p>
         <h2 id="pricing-heading" class="section-title">{{ pricing.headline }}</h2>
         <p class="section-subtitle">{{ pricing.description }}</p>
+
+        <div class="pricing-tiers">
+          {% for tier in pricing.highlights %}
+            <div class="pricing-tier-row">
+              <div>
+                <h3 class="tier-label">{{ tier.label }}</h3>
+                <p class="tier-note">{{ tier.note }}</p>
+              </div>
+              <div class="tier-price">{{ tier.price }}</div>
+            </div>
+          {% endfor %}
+        </div>
+
         <div class="pricing-cta-actions">
-          <a class="btn btn-primary btn-lg" href="{{ pricing.primary_cta.href }}">
-            {{ pricing.primary_cta.label }}
-          </a>
-          <a class="btn btn-outline btn-lg" href="{{ pricing.secondary_cta.href }}">
+          <a class="btn btn-outline" href="{{ pricing.secondary_cta.href }}">
             {{ pricing.secondary_cta.label }}
           </a>
         </div>
       </div>
 
-      <div class="pricing-tiers">
-        {% for tier in pricing.highlights %}
-          <div class="pricing-tier-row">
-            <div>
-              <h3 class="tier-label">{{ tier.label }}</h3>
-              <p class="tier-note">{{ tier.note }}</p>
-            </div>
-            <div class="tier-price">{{ tier.price }}</div>
+      <div class="estimator-card" data-pricing-estimator aria-label="Interactive academic quote estimator">
+        <div class="estimator-header">
+          <span class="brief-badge">Instant Quote Estimator</span>
+          <span class="estimator-note">Preview starting rate</span>
+        </div>
+
+        <div class="estimator-fields">
+          <div class="form-row">
+            <label for="est-service">Service Type</label>
+            <select id="est-service" data-est-service>
+              {% for svc in pricing.estimator.services %}
+                <option value="{{ svc.value }}" data-rate="{{ svc.rate }}">{{ svc.label }} (from ${{ svc.rate }}/unit)</option>
+              {% endfor %}
+            </select>
           </div>
-        {% endfor %}
+
+          <div class="form-row form-row-split">
+            <div>
+              <label for="est-level">Academic Level</label>
+              <select id="est-level" data-est-level>
+                {% for lvl in pricing.estimator.levels %}
+                  <option value="{{ lvl.value }}" data-multiplier="{{ lvl.multiplier }}">{{ lvl.label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label for="est-turnaround">Turnaround</label>
+              <select id="est-turnaround" data-est-turnaround>
+                {% for turn in pricing.estimator.turnarounds %}
+                  <option value="{{ turn.value }}" data-multiplier="{{ turn.multiplier }}">{{ turn.label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="estimator-range-head">
+              <label for="est-pages">Estimated Scope (Pages / Units)</label>
+              <strong data-est-pages-label>4 pages (~1,100 words)</strong>
+            </div>
+            <input id="est-pages" type="range" min="1" max="30" value="4" data-est-pages>
+          </div>
+        </div>
+
+        <div class="estimator-summary">
+          <div>
+            <span class="estimator-total-label">Estimated Starting Total</span>
+            <div class="estimator-total-value" data-est-total>$56</div>
+          </div>
+          <button type="button" class="btn btn-primary" data-est-apply>
+            Lock Estimate &amp; Continue &rarr;
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -206,12 +296,29 @@
         Have a specialized rubric, dataset, or department style guide? Reach out directly
         and our support desk will confirm specialist availability within minutes.
       </p>
-      <a class="btn btn-outline" href="#contact">Ask a Question</a>
+
+      <div class="faq-filter-group" role="group" aria-label="Filter FAQs by topic" data-faq-filter>
+        {% for cat in faq_categories %}
+          <button
+            type="button"
+            class="filter-pill{% if forloop.first %} is-active{% endif %}"
+            data-faq-category="{{ cat.key }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            {{ cat.label }}
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="faq-intro-actions">
+        <a class="btn btn-outline" href="#contact">Ask a Question</a>
+        <button type="button" class="btn btn-ghost" data-faq-toggle-all="expand">Expand All</button>
+      </div>
     </div>
 
     <div class="faq-list" data-faq-accordion>
       {% for faq in faqs %}
-        <div class="faq-item">
+        <div class="faq-item" data-faq-item-category="{{ faq.category }}">
           <h3 class="faq-question-heading">
             <button
               type="button"
@@ -260,28 +367,74 @@
     <div class="contact-card">
       <h3 class="contact-card-title">Quick Academic Brief Request</h3>
       <p class="contact-card-note">
-        Provide your topic and deadline below for an instant brief summary or email us directly.
+        Submit your course scope and target deadline below to receive a reference ID and quote.
       </p>
-      <form class="brief-form" id="quick-brief-form" novalidate>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="server-alert is-success" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form
+        class="brief-form"
+        id="quick-brief-form"
+        method="post"
+        action="{% url 'content:submit_brief' %}"
+        novalidate
+      >
+        {% csrf_token %}
         <div class="form-row">
           <label for="brief-email">Student Email</label>
-          <input id="brief-email" name="email" type="email" placeholder="you@university.edu" required>
+          {{ brief_form.email }}
+          {% if brief_form.email.errors %}
+            <span class="field-error">{{ brief_form.email.errors|join:", " }}</span>
+          {% endif %}
         </div>
+
         <div class="form-row form-row-split">
           <div>
+            <label for="brief-service">Service Type</label>
+            {{ brief_form.service_type }}
+          </div>
+          <div>
+            <label for="brief-level">Academic Level</label>
+            {{ brief_form.academic_level }}
+          </div>
+        </div>
+
+        <div class="form-row form-row-3col">
+          <div>
             <label for="brief-subject">Subject Area</label>
-            <input id="brief-subject" name="subject" type="text" placeholder="e.g., Economics, Python, Nursing" required>
+            {{ brief_form.subject }}
+            {% if brief_form.subject.errors %}
+              <span class="field-error">{{ brief_form.subject.errors|join:", " }}</span>
+            {% endif %}
           </div>
           <div>
             <label for="brief-deadline">Target Deadline</label>
-            <input id="brief-deadline" name="deadline" type="text" placeholder="e.g., 3 days / Dec 18" required>
+            {{ brief_form.deadline }}
+            {% if brief_form.deadline.errors %}
+              <span class="field-error">{{ brief_form.deadline.errors|join:", " }}</span>
+            {% endif %}
+          </div>
+          <div>
+            <label for="brief-pages">Pages / Units</label>
+            {{ brief_form.estimated_pages }}
+            {% if brief_form.estimated_pages.errors %}
+              <span class="field-error">{{ brief_form.estimated_pages.errors|join:", " }}</span>
+            {% endif %}
           </div>
         </div>
+
         <div class="form-row">
-          <label for="brief-notes">Assignment Scope</label>
-          <textarea id="brief-notes" name="notes" rows="3" placeholder="Word count, citation format (APA/MLA/IEEE), or rubric details..."></textarea>
+          <label for="brief-notes">Assignment Scope &amp; Rubric Notes</label>
+          {{ brief_form.notes }}
         </div>
-        <button class="btn btn-primary btn-full btn-lg" type="submit">Request Custom Quote</button>
+
+        <button class="btn btn-primary btn-full btn-lg" type="submit" id="brief-submit-btn">
+          Request Custom Quote
+        </button>
         <p class="form-feedback" id="brief-form-feedback" role="status" aria-live="polite"></p>
       </form>
     </div>

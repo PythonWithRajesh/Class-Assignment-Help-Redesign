@@ -7,4 +7,5 @@ app_name = "content"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("brief-request/", views.submit_brief, name="submit_brief"),
 ]
