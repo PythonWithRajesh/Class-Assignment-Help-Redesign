@@ -2,7 +2,7 @@
 import html as html_lib
 import json
 
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from .data import FAQS, NAV_LINKS, PROCESS_STEPS, SERVICE_HIGHLIGHTS, TRUST_STANDARDS
@@ -127,3 +127,65 @@ class BriefSubmissionTests(TestCase):
         )
         self.assertRedirects(response, f"{reverse('content:home')}#contact")
         self.assertEqual(QuoteInquiry.objects.count(), 1)
+
+    def test_brief_submission_rejects_get_and_malformed_json_and_out_of_range_pages(self):
+        """Error cases: GET -> 405, invalid JSON -> 400, out-of-range pages -> 400."""
+        get_resp = self.client.get(reverse("content:submit_brief"))
+        self.assertEqual(get_resp.status_code, 405)
+
+        bad_json_resp = self.client.post(
+            reverse("content:submit_brief"),
+            data="{broken-json",
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+        self.assertEqual(bad_json_resp.status_code, 400)
+        self.assertFalse(bad_json_resp.json()["ok"])
+
+        bad_pages_resp = self.client.post(
+            reverse("content:submit_brief"),
+            data=json.dumps(
+                {
+                    "email": "student@university.edu",
+                    "subject": "Physics",
+                    "academic_level": "undergraduate",
+                    "service_type": "stem",
+                    "deadline": "48 hours",
+                    "estimated_pages": 500,
+                }
+            ),
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+        self.assertEqual(bad_pages_resp.status_code, 400)
+        self.assertIn("estimated_pages", bad_pages_resp.json()["errors"])
+
+
+class AccessControlTests(TestCase):
+    """Verify access control and CSRF protections on public and admin endpoints."""
+
+    def test_admin_requires_authentication(self):
+        """Unauthenticated GET /admin/ redirects to the login page."""
+        response = self.client.get("/admin/")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/admin/login/", response["Location"])
+
+    def test_brief_submission_enforces_csrf(self):
+        """POST /brief-request/ without a valid CSRF token returns 403 Forbidden."""
+        csrf_client = Client(enforce_csrf_checks=True)
+        response = csrf_client.post(
+            reverse("content:submit_brief"),
+            data=json.dumps(
+                {
+                    "email": "student@university.edu",
+                    "subject": "Biology",
+                    "academic_level": "undergraduate",
+                    "service_type": "writing",
+                    "deadline": "3-5 days",
+                    "estimated_pages": 4,
+                }
+            ),
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+        )
+        self.assertEqual(response.status_code, 403)

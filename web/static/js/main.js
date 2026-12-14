@@ -118,7 +118,10 @@
         if (briefLevel) briefLevel.value = levelSelect.value;
         if (briefDeadline) briefDeadline.value = turnaroundSelect.value;
         if (briefPages) briefPages.value = pagesInput.value;
-        if (briefNotes && !briefNotes.value.trim()) {
+        if (
+          briefNotes &&
+          (!briefNotes.value.trim() || briefNotes.value.startsWith("Estimated scope from calculator:"))
+        ) {
           briefNotes.value =
             "Estimated scope from calculator: " + totalEl.textContent + " (" + pagesLabel.textContent + ").";
         }
@@ -175,8 +178,10 @@
       toggleAllBtn.addEventListener("click", function () {
         const mode = toggleAllBtn.getAttribute("data-faq-toggle-all");
         const shouldExpand = mode === "expand";
-        triggers.forEach(function (trigger) {
-          setPanel(trigger, shouldExpand);
+        items.forEach(function (item) {
+          if (item.hidden) return;
+          const trigger = item.querySelector(".faq-trigger");
+          if (trigger) setPanel(trigger, shouldExpand);
         });
         toggleAllBtn.setAttribute("data-faq-toggle-all", shouldExpand ? "collapse" : "expand");
         toggleAllBtn.textContent = shouldExpand ? "Collapse All" : "Expand All";
